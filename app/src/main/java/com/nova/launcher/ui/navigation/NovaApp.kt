@@ -62,6 +62,7 @@ fun NovaApp() {
                         },
                         icon = { Icon(d.icon, contentDescription = d.label) },
                         label = { Text(d.label, maxLines = 1) },
+                        alwaysShowLabel = false,
                         colors = NavigationBarItemDefaults.colors(
                             selectedIconColor = NovaColors.Purple,
                             selectedTextColor = NovaColors.Purple,
