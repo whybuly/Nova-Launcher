@@ -12,7 +12,8 @@ fun HomeScreen() {
         NovaCard {
             Text("Ready to play", style = MaterialTheme.typography.titleMedium, color = NovaColors.TextPrimary)
             Text("No version installed yet", color = NovaColors.TextSecondary)
-            GradientButton("Launch (available in Milestone 5)", enabled = false)
+            GradientButton("Launch", enabled = false)
+            Text("Game launching arrives in Milestone 5.", color = NovaColors.TextSecondary)
         }
         NovaCard {
             Text("Recently played", style = MaterialTheme.typography.titleMedium, color = NovaColors.TextPrimary)
