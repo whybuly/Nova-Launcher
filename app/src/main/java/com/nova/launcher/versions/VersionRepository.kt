@@ -11,6 +11,7 @@ data class MinecraftVersion(
     val id: String,
     val type: String,
     val url: String,
+    val sha1: String,
     val releaseTime: String
 )
 
@@ -46,6 +47,7 @@ object VersionRepository {
                 id = o.getString("id"),
                 type = o.getString("type"),
                 url = o.getString("url"),
+                sha1 = o.getString("sha1"),
                 releaseTime = o.getString("releaseTime")
             )
         }
