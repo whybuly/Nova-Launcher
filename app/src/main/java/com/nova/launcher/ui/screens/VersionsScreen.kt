@@ -123,7 +123,7 @@ fun VersionsScreen() {
                 val shown = m.versions.filter { filter.matches(it) }
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     items(shown, key = { it.id }) { v ->
-                        val downloaded = remember(tick, v.id) { GameStorage.isBaseDownloaded(context, v.id) }
+                        val downloaded = remember(tick, v.id) { GameStorage.isInstalled(context, v.id) }
                         Box(
                             Modifier.clickable(enabled = installingId == null && !downloaded) {
                                 startInstall(v)
@@ -147,7 +147,8 @@ fun VersionsScreen() {
                                     )
                                     Text(stage, color = NovaColors.TextSecondary)
                                 } else if (downloaded) {
-                                    Text("Base files downloaded", color = NovaColors.Blue)
+                                    val mb = java.io.File(GameStorage.versionDir(context, v.id), "${v.id}.jar").length() / (1024 * 1024) 
+                                    Text("Installed · client ${mb} MB", color = NovaColors.Blue)
                                 } else {
                                     Text("Tap to download", color = NovaColors.TextSecondary)
                                 }
