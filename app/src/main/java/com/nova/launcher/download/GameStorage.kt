@@ -10,9 +10,12 @@ object GameStorage {
 
     fun versionDir(ctx: Context, id: String): File = File(root(ctx), "versions/$id")
 
-    /** True once the version JSON and client jar are on disk (libraries and assets come in Stage 2C). */
-    fun isBaseDownloaded(ctx: Context, id: String): Boolean {
-        val dir = versionDir(ctx, id)
-        return File(dir, "$id.json").exists() && File(dir, "$id.jar").exists()
+    private fun marker(ctx: Context, id: String) = File(versionDir(ctx, id), "installed.marker")
+
+    /** True only after every file (client, libraries, assets) finished downloading. */
+    fun isInstalled(ctx: Context, id: String): Boolean = marker(ctx, id).exists()
+
+    fun markInstalled(ctx: Context, id: String) {
+        marker(ctx, id).writeText("ok")
     }
 }
